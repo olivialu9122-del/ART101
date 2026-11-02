@@ -1,36 +1,111 @@
-let clickCount = 0;
+let bunnyX = 45;
+let bunnyY = 75;
 
-let bunnyMoods = ["happy", "sleepy", "hungry", "excited"];
+// Move Bunny
+function moveBunny(direction) {
 
-let candyland = {
-    name: "Dessert World",
-    character: "Pink Bunny",
-    favoriteFood: "strawberry cake"
-};
+    if (direction == "left") {
+        bunnyX = bunnyX - 3;
+    }
+    else if (direction == "right") {
+        bunnyX = bunnyX + 3;
+    }
+    else if (direction == "up") {
+        bunnyY = bunnyY - 3;
+    }
+    else if (direction == "down") {
+        bunnyY = bunnyY + 3;
+    }
 
-$("#candy-house").click(function () {
+    // Keep Bunny on the screen
+    if (bunnyX < 5) {
+        bunnyX = 5;
+    }
+    if (bunnyX > 95) {
+        bunnyX = 95;
+    }
+    if (bunnyY < 15) {
+        bunnyY = 15;
+    }
+    if (bunnyY > 85) {
+        bunnyY = 85;
+    }
 
-    clickCount = clickCount + 1;
+    $("#pink-bunny").css("left", bunnyX + "%");
+    $("#pink-bunny").css("top", bunnyY + "%");
+}
 
-    let message = "Welcome to " + candyland.name + "!";
+// Keyboard
+$(document).keydown(function(event) {
 
-    $("#output").html(message);
-
-    console.log(clickCount);
+    if (event.key == "ArrowLeft") {
+        event.preventDefault();
+        moveBunny("left");
+    }
+    else if (event.key == "ArrowRight") {
+        event.preventDefault();
+        moveBunny("right");
+    }
+    else if (event.key == "ArrowUp") {
+        event.preventDefault();
+        moveBunny("up");
+    }
+    else if (event.key == "ArrowDown") {
+        event.preventDefault();
+        moveBunny("down");
+    }
 
 });
 
-$("#pink-bunny").click(function () {
+// Talk
+function talkBunny(mood) {
 
-    clickCount = clickCount + 1;
+    if (mood == "happy") {
+        $("#output").html("Hi! Welcome to Candyland!");
+    }
+    else {
+        $("#output").html("I'm sleepy...");
+    }
+}
 
-    let mood = bunnyMoods[(clickCount - 1) % bunnyMoods.length];
+// Visit House
+function visitHouse(place) {
 
-    let message = candyland.character + " is " + mood + "!";
+    if (place == "house" &&
+        bunnyX > 35 && bunnyX < 55 &&
+        bunnyY > 45 && bunnyY < 80) {
 
-    $("#output").html(message);
+        $("#output").html("Welcome to my candy house!");
+    }
+    else {
+        $("#output").html("Walk closer to the house!");
+    }
+}
 
-    console.log(clickCount);
-    console.log(mood);
+// Feed Bunny
+function feedBunny(food) {
 
+    if (food == "cake") {
+        $("#output").html("Yummy! I love cake!");
+    }
+    else {
+        $("#output").html("Maybe later!");
+    }
+}
+
+// Buttons
+$("#talk-button").click(function() {
+    talkBunny("happy");
+});
+
+$("#house-button").click(function() {
+    visitHouse("house");
+});
+
+$("#feed-button").click(function() {
+    feedBunny("cake");
+});
+
+$("#pink-bunny").click(function() {
+    talkBunny("happy");
 });
