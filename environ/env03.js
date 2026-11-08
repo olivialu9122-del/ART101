@@ -1,7 +1,7 @@
 let bunnyX = 45;
 let bunnyY = 75;
 
-// Move Bunny
+//Bunny
 function moveBunny(direction) {
 
     if (direction == "left") {
@@ -17,7 +17,7 @@ function moveBunny(direction) {
         bunnyY = bunnyY + 3;
     }
 
-    // Keep Bunny on the screen
+    
     if (bunnyX < 5) {
         bunnyX = 5;
     }
@@ -35,7 +35,7 @@ function moveBunny(direction) {
     $("#pink-bunny").css("top", bunnyY + "%");
 }
 
-// Keyboard
+
 $(document).keydown(function(event) {
 
     if (event.key == "ArrowLeft") {
@@ -57,7 +57,7 @@ $(document).keydown(function(event) {
 
 });
 
-// Talk
+
 function talkBunny(mood) {
 
     if (mood == "happy") {
@@ -68,7 +68,7 @@ function talkBunny(mood) {
     }
 }
 
-// Visit House
+
 function visitHouse(place) {
 
     if (place == "house" &&
@@ -82,7 +82,7 @@ function visitHouse(place) {
     }
 }
 
-// Feed Bunny
+
 function feedBunny(food) {
 
     if (food == "cake") {
@@ -93,7 +93,7 @@ function feedBunny(food) {
     }
 }
 
-// Buttons
+
 $("#talk-button").click(function() {
     talkBunny("happy");
 });
@@ -109,3 +109,13 @@ $("#feed-button").click(function() {
 $("#pink-bunny").click(function() {
     talkBunny("happy");
 });
+
+$("#pink-bunny").hover(
+    function() {
+        $(this).addClass("bunny-hover");
+        $("#output").text("Hello!");
+    },
+    function() {
+        $(this).removeClass("bunny-hover");
+    }
+);

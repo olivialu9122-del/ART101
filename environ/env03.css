@@ -17,8 +17,6 @@ body {
     color: #704e48;
 }
 
-/* TITLE */
-
 h1 {
     font-size: 48px;
     font-weight: normal;
@@ -33,8 +31,6 @@ h1 {
     margin: 0;
 }
 
-/* BUNNY */
-
 #pink-bunny {
     position: absolute;
     width: 200px;
@@ -42,11 +38,14 @@ h1 {
     left: 50%;
     top: 60%;
     transform: translate(-50%, -50%);
-    transition: left 0.15s, top 0.15s;
+    transition: left 0.15s, top 0.15s, transform 0.3s;
     cursor: pointer;
+    
 }
 
-/* CONTROLS */
+#pink-bunny.bunny-hover {
+    transform: translate(-50%, -50%) scale(1.1);
+}
 
 .game-controls {
     position: fixed;
@@ -95,8 +94,6 @@ button:hover {
     padding: 6px 12px;
     border-radius: 8px;
 }
-
-/* MOBILE */
 
 @media (max-width: 650px) {
     h1 {
